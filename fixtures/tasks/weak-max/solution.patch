@@ -1,0 +1,13 @@
+diff --git a/stats.py b/stats.py
+--- a/stats.py
++++ b/stats.py
+@@ -1,2 +1,8 @@
+ def max_of(values):
+-    return min(values)
++    if not values:
++        raise ValueError("max_of() of an empty sequence")
++    best = values[0]
++    for value in values[1:]:
++        if value > best:
++            best = value
++    return best
