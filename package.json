@@ -1,0 +1,26 @@
+{
+  "name": "tasklint",
+  "version": "0.1.0",
+  "description": "Quality checks for AI coding-evaluation tasks: does the reference pass, do the tests actually catch bugs, are they flaky, is anything leaked.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ali Murtaza",
+  "bin": {
+    "tasklint": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test \"dist/test/**/*.test.js\"",
+    "lint:fixtures": "node dist/src/cli.js fixtures/tasks --environments fixtures/environments"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "typescript": "6.0.3"
+  }
+}
